@@ -1,0 +1,530 @@
+›<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANDA LA XOXTLEÑA - PWA Oficial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+    <meta name="theme-color" content="#1e1e1e">
+
+    <script src="https://cdn.jsdelivr.net/npm/pouchdb@8.0.1/dist/pouchdb.min.js"></script>
+    
+
+    <style>
+        /* ** CORRECCIÓN CLAVE: Desplazamiento de ancla para evitar que el header tape el contenido ** */
+        html {
+            /* Mueve el punto de parada del scroll (al usar enlaces ancla #) 75px hacia abajo */
+            scroll-padding-top: 75px; 
+        }
+        /* FIN CORRECCIÓN CLAVE */
+        
+        /* INICIO: ESTILOS PARA HACER EL HEADER MÁS ANGÓSTO Y AJUSTAR EL LOGO */
+        .header-compact {
+            /* Reducido a 5px para hacer la barra lo más delgada posible */
+            padding: 5px 15px !important; 
+        }
+        
+        #main-nav a {
+            font-size: 1rem; 
+            margin: 0 10px; 
+        }
+
+        /* Ajuste para el logo y el texto del branding */
+        #logo-branding .logo {
+            /* AJUSTE CLAVE Anterior: Aumento de tamaño del logo (70px) */
+            width: 70px; 
+            height: 70px;
+        }
+
+        #logo-branding h1 {
+            /* AJUSTE CLAVE Anterior: Aumento de fuente para mejor alineación */
+            font-size: 1.5rem; 
+            margin-bottom: 0;
+            line-height: 1;
+        }
+        
+        #logo-branding .slogan {
+            font-size: 0.8rem; 
+            margin-top: 0;
+        }
+        /* FIN: ESTILOS PARA HACER EL HEADER MÁS ANGÓSTO Y AJUSTAR EL LOGO */
+
+
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Ajustado a color de fondo oscuro consistente */
+            background-color: #1e1e1e; 
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #splash-screen img {
+            max-width: 150px;
+            height: auto;
+            animation: pulse 1.5s infinite;
+        }
+
+        #splash-screen h1 {
+            margin-top: 15px;
+            font-size: 1.8rem;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .offline-banner {
+            z-index: 1001; /* Asegura que esté sobre el contenido */
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+
+</head>
+<body>
+    
+    <div id="splash-screen">
+        <img src="img/integradora.png" alt="Logo de La Xoxtleña">
+        <h1>BANDA LA XOXTLEÑA</h1>
+        <p>Cargando PWA...</p>
+    </div>
+
+    <div id="offline-banner" class="alert offline-banner alert-warning text-center m-0 oculto">
+        ⚠️ Estás navegando en modo **offline**. Es posible que parte del contenido no esté actualizado.
+    </div>
+
+    <header class="sticky-top bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark header-compact">
+        <div class="container-fluid">
+
+            <!-- LOGO -->
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="img/integradora.png" width="85" height="55" class="me-2">
+                <div>
+                    <h1 class="m-0 fs-5">LA XOXTLEÑA</h1>
+                    
+                </div>
+            </a>
+
+            <!-- BOTÓN HAMBURGUESA -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- MENÚ -->
+            <div class="collapse navbar-collapse justify-content-end" id="menuPrincipal">
+                <ul class="navbar-nav mb-2 mb-lg-0 text-center">
+
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#integrantes">Integrantes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#eventos">Eventos y Precios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cotizacion">Contratación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+
+                    <!-- BOTÓN LOGIN -->
+                    <li class="nav-item">
+                        <a class="nav-link text-warning fw-bold" href="#admin-login">Login</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+</header>
+
+
+    <main class="container mt-4">
+
+        <section id="inicio" class="text-center pt-3">
+            <h2>PORQUE LLEGAMOS PARA QUEDARNOS</h2>
+            <div class="intro-text-container">
+                <p>
+                    La Banda La Xoxtleña, originaria de San Miguel Xoxtla, Puebla,
+                     es una agrupación musical que destaca por su energía y pasión en cada presentación. 
+                     Con un estilo basado en la música tradicional de banda, combinan cumbias,
+                      rancheras y sones que animan cualquier evento. Su trayectoria está marcada por 
+                      el compromiso, 
+                    el talento y el orgullo de representar a su comunidad en cada escenario.
+                     <br>
+                    <br>
+                     Aquí encontrarás toda la información sobre nuestros próximos conciertos, quiénes somos y cómo puedes contratarnos para tu evento. ¡Que siga la fiesta!
+                </p>
+            </div>
+        </section>
+        <hr class="section-divider">
+
+        <section id="integrantes" class="mt-5 pt-3 text-center">
+            <h2>Conoce a la Banda</h2>
+            <div class="container mt-4">
+                <div class="row g-4 justify-content-center">
+                    
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="card p-2 text-center shadow-lg">
+                            <img src="img/Banda.jpeg" class="card-img-top" alt="Integración Baterista">
+                            <div class="card-body">
+                                <h5 class="card-title">Percusiones</h5>
+                                <p class="card-text text-secondary">Chepe Millan</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="card p-2 text-center shadow-lg">
+                            <img src="img/Banda3.jpeg" class="card-img-top" alt="Integración Vocalista">
+                            <div class="card-body">
+                                <h5 class="card-title">David Millan</h5>
+                                <p class="card-text text-secondary">tuba</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="card p-2 text-center shadow-lg">
+                            <img src="img/Banda4.jpeg" class="card-img-top" alt="Integración Trompeta">
+                            <div class="card-body">
+                                <h5 class="card-title">Javier 'El Jefe'</h5>
+                                <p class="card-text text-secondary">Trompeta y Director</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="card p-2 text-center shadow-lg">
+                            <img src="img/Banda5.jpeg" class="card-img-top" alt="Integración Bajista">
+                            <div class="card-body">
+                                <h5 class="card-title">Ricardo 'El Bajo'</h5>
+                                <p class="card-text text-secondary">Bajo Eléctrico</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <hr class="section-divider">
+
+
+        <section id="eventos" class="mt-5 pt-3 text-center">
+            <h2>Próximos Eventos y Precios</h2>
+            <div class="intro-text-container">
+                <p class="px-3">
+                    Consulta nuestro calendario y las opciones de paquetes de contratación disponibles para tu próximo evento.
+                </p>
+            </div>
+
+            <div class="container mt-4">
+                <div class="row g-4 justify-content-center">
+                    
+                    <div class="col-12 col-md-6">
+                        <div class="p-3 shadow rounded form-card">
+                            <h3 class="mb-3">Calendario de Eventos 📅</h3>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped text-start">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Lugar</th>
+                                            <th>Hora</th>
+                                            <th class="text-center">Alerta</th> 
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>25 Nov</td>
+                                            <td>Feria Patronal, San Andrés</td>
+                                            <td>9:00 PM</td>
+                                            <td class="text-center"><button class="btn-notificar btn btn-sm btn-outline-danger" data-evento="Feria Patronal, San Andrés">🔔 Notificarme</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>10 Dic</td>
+                                            <td>Hacienda El Molino (Privado)</td>
+                                            <td>8:00 PM</td>
+                                            <td class="text-center"><button class="btn-notificar btn btn-sm btn-outline-danger" data-evento="Hacienda El Molino (Privado)">🔔 Notificarme</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>31 Dic</td>
+                                            <td>Zócalo de Puebla</td>
+                                            <td>11:00 PM</td>
+                                            <td class="text-center"><button class="btn-notificar btn btn-sm btn-outline-danger" data-evento="Zócalo de Puebla">🔔 Notificarme</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="p-3 shadow rounded form-card">
+                            <h3 class="mb-3">Consulta de Precios 💰</h3>
+                            
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped text-start">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2" class="text-center">Detalle de Paquetes de Contratación</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="2" class="p-3">
+                                                <p class="fw-bold mb-2 text-center text-light">Nuestros paquetes incluyen:</p>
+                                                <ul class="list-unstyled mb-0 small" style="padding-left: 15px;">
+                                                    <li class="text-secondary">✨ 4 horas de música en vivo (Show completo)</li>
+                                                    <li class="text-secondary">✨ Equipo de sonido profesional</li>
+                                                    <li class="text-secondary">✨ Iluminación robótica y efectos especiales</li>
+                                                    <li class="text-secondary">✨ Setlist personalizado</li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-danger text-white">Paquete</th>
+                                            <th class="text-end bg-danger text-white">Precio Base</th>
+                                        </tr>
+                                        <tr>
+                                            <td>**Básico** (Banda Completa)</td>
+                                            <td class="text-end">$45,000 MXN</td>
+                                        </tr>
+                                        <tr>
+                                            <td>**Premium** (Banda + DJ Profesional)</td>
+                                            <td class="text-end">$60,000 MXN</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p class="text-center text-muted small">*Precios base. Contáctanos para una cotización formal.</p>
+                        </div>
+                    </div>
+                    </div>
+            </div>
+        </section>
+        <hr class="section-divider">
+
+
+        <section id="galeria" class="mt-5 pt-3">
+            <h2>Galería de la Banda</h2>
+            <h3 class="text-center text-secondary mb-4">¡Nuestras mejores presentaciones!</h3>
+
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-6 col-sm-4 col-md-3 gallery-item-container">
+                    <div class="gallery-card">
+                        <img src="img/presen4.jpeg" alt="Presentación en vivo" class="gallery-img">
+                        <div class="overlay">Concierto en San Juan</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 gallery-item-container">
+                    <div class="gallery-card">
+                        <img src="img/presentaciones1.jpeg" alt="La Fiesta del Norte" class="gallery-img">
+                        <div class="overlay">La Fiesta del Norte</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 gallery-item-container">
+                    <div class="gallery-card">
+                        <img src="img/presentaciones2.jpeg" alt="Ensayos" class="gallery-img">
+                        <div class="overlay">Noche de Ensayos</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 gallery-item-container">
+                    <div class="gallery-card">
+                        <img src="img/presentaciones3.jpeg" alt="Gira 2024" class="gallery-img">
+                        <div class="overlay">Gira Oficial 2024</div>
+                    </div>
+                </div>
+                
+            </div>
+
+            
+            <div class="row g-4 justify-content-center mt-4">
+                
+                <div class="col-6 col-sm-4 col-md-3 gallery-item-container">
+                    <div class="gallery-card">
+                        <img src="img/presen1.jpeg" alt="Presentación en vivo" class="gallery-img">
+                        <div class="overlay">Concierto en San Juan</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 gallery-item-container">
+                    <div class="gallery-card">
+                        <img src="img/presen2.jpeg" alt="La Fiesta del Norte" class="gallery-img">
+                        <div class="overlay">La Fiesta del Norte</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 gallery-item-container">
+                    <div class="gallery-card">
+                        <img src="img/presen3.jpeg" alt="Ensayos" class="gallery-img">
+                        <div class="overlay">Noche de Ensayos</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 gallery-item-container">
+                    <div class="gallery-card">
+                        <img src="img/presentaciones7.jpeg" alt="Gira 2024" class="gallery-img">
+                        <div class="overlay">Gira Oficial 2024</div>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </section>
+        <hr class="section-divider">
+
+
+        <section id="cotizacion" class="mt-5 pt-3 text-center">
+            <h2 class="mb-4">Formulario de Contacto: Solicita tu Cotización ✍️</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <div class="p-4 shadow rounded form-card text-start"> 
+                        <p class="text-secondary mb-4 text-center">Llena el siguiente formulario para obtener una cotización personalizada de nuestros paquetes.</p>
+                        
+                        <form id="form-cotizacion">
+                            <div class="mb-3">
+                                <label for="nombre-cot" class="form-label text-white-50">Nombre Completo (*)</label>
+                                <input type="text" class="form-control" id="nombre-cot" required>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email-cot" class="form-label text-white-50">Correo Electrónico (*)</label>
+                                    <input type="email" class="form-control" id="email-cot" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="tel-cot" class="form-label text-white-50">Teléfono (WhatsApp)</label>
+                                    <input type="tel" class="form-control" id="tel-cot">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="tipo-evento" class="form-label text-white-50">Tipo de Evento (*)</label>
+                                    <select class="form-select" id="tipo-evento" required>
+                                        <option selected disabled value="">Selecciona...</option>
+                                        <option value="boda">Boda</option>
+                                        <option value="xv">XV Años</option>
+                                        <option value="bautizo">Bautizo</option>
+                                        <option value="fiesta-privada">Fiesta Privada</option>
+                                        <option value="publico">Evento Público/Feria</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="fecha-evento" class="form-label text-white-50">Fecha Tentativa (*)</label>
+                                    <input type="date" class="form-control" id="fecha-evento" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="ciudad-evento" class="form-label text-white-50">Ciudad / Municipio del Evento (*)</label>
+                                <input type="text" class="form-control" id="ciudad-evento" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="detalles-cot" class="form-label text-white-50">Detalles Adicionales (¿Qué paquete te interesa, horario, etc.)</label>
+                                <textarea class="form-control" id="detalles-cot" rows="3"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-danger w-100">Enviar Solicitud de Cotización</button>
+                        </form>
+
+                        <p class="text-center text-muted small mt-3 mb-0">(*) Campos obligatorios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="admin-login" class="container mt-5" style="max-width: 400px;">
+            <h3 class="text-center mb-3">Login Administrador</h3>
+
+            <input id="admin-user" class="form-control mb-2" placeholder="Usuario">
+            <input id="admin-pass" type="password" class="form-control mb-3" placeholder="Contraseña">
+
+            <button id="btn-admin-login" class="btn btn-danger w-100">Iniciar Sesión</button>
+        </section>
+
+        <section id="admin-panel" class="container mt-5" style="display:none;">
+    <h3 class="text-center">Panel de Administración</h3>
+
+    <div class="text-end mb-3">
+        <button id="export-json" class="btn btn-secondary btn-sm">Exportar JSON</button>
+        <button id="export-excel" class="btn btn-success btn-sm">Exportar Excel</button>
+    </div>
+
+    <table class="table table-bordered table-dark">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Evento</th>
+                <th>Fecha</th>
+                <th>Ciudad</th>
+                <th>Detalles</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-cotizaciones"></tbody>
+    </table>
+</section>
+
+
+        
+
+
+        <hr class="section-divider">
+
+
+        <section id="contacto" class="text-center mt-5 pt-3">
+            <h2>Contrataciones y Contacto</h2>
+            <p>Manager Oficial: David Millan </p>
+            <p>📍San Miguel Xoxtla, Puebla</p>
+            <p>📧 contratacionesxoxtlena@gmail.com</p>
+            <p>📞 +52 248 491 2855 (Llamada o WhatsApp)</p>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-3 mt-4">
+        <p>© 2024 Banda La Xoxtleña. Todos los derechos reservados.</p>
+        <p>Desarrollado con ❤️ en Puebla, México.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
